@@ -21,28 +21,27 @@ capture_settingをTrueにする必要があります。
 from TelloDrone_Lib import TelloDrone
 
 drone = TelloDrone("192.168.10.1",8889)
+answer = True
 
-while True:
+while answer:
     msg = input()
     answer = drone.send_command(msg)
-    if not answer:
-        break
 ```  
 
 ### 映像収録や写真撮影を行うプログラム
 ```python
 from TelloDrone_Lib import TelloDrone
 
-drone = TelloDrone("192.168.10.1",8889,
+drone = TelloDrone("192.168.10.1",
+                    8889,
                     send_regu=True,
-                    capture_setting=True,
-                    take_movie=True)
+                    capture_setting=False,
+                    take_movie=False)
+answer = True
 
-while True:
+while answer:
     msg = input()
     answer = drone.send_command(msg)
-    if not answer:
-        break
 ```  
 ## 設定
 ```send_regu(= True)```  
